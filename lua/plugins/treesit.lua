@@ -30,7 +30,19 @@ return {
       local function try_install(attempts_left)
         local ts = require('nvim-treesitter')
         if type(ts.install) == 'function' then
-          ts.install(parsers)
+          local installed = require('nvim-treesitter.config').get_installed()
+          local missing = vim.tbl_filter(function(p) return not vim.list_contains(installed, p) end, parsers)
+          if #missing == 0 then
+            return
+          end
+          vim.notify('nvim-treesitter: installing/updating parsers in background: ' .. table.concat(missing, ', '), vim.log.levels.INFO)
+          ts.install(missing):await(function(err)
+            if err then
+              vim.notify('nvim-treesitter: parser install failed: ' .. tostring(err), vim.log.levels.ERROR)
+            else
+              vim.notify('nvim-treesitter: parser install finished', vim.log.levels.INFO)
+            end
+          end)
         elseif attempts_left > 0 then
           vim.defer_fn(function() try_install(attempts_left - 1) end, 5000)
         else

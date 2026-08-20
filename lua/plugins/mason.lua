@@ -24,7 +24,8 @@ return {
         "biome",
         "html",
         "jsonls",
-        "terraformls"
+        "terraformls",
+        "clangd"
       },
     })
 
@@ -35,6 +36,7 @@ return {
         "remark-language-server",
         "markdownlint",
         "golangci-lint",
+        "clang-format",
       },
     })
   end,

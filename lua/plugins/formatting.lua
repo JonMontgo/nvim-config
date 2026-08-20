@@ -3,7 +3,9 @@ return {
   opts = {
     formatters_by_ft = {
       lua = { "stylua" },
-      markdown = {"markdownlint"}
+      markdown = {"markdownlint"},
+      c = { "clang-format" },
+      cpp = { "clang-format" },
     }
   }
 }
