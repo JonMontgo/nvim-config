@@ -25,7 +25,8 @@ return {
         "json5",
         "yaml",
         "markdown",
-        "markdown_inline"
+        "markdown_inline",
+        "qmljs"
       }
       local function try_install(attempts_left)
         local ts = require('nvim-treesitter')

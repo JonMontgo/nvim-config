@@ -16,6 +16,8 @@ return {
       local hover = require("hover")
 
       vim.lsp.enable('gdscript')
+      vim.lsp.config("qmlls", { cmd = { 'qmlls6', '-E' } })
+      vim.lsp.enable('qmlls')
       vim.lsp.config("*", { capabilities = capabilities })
       vim.lsp.config("pyright", {
         settings = {
